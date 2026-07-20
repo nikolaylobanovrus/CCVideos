@@ -1,0 +1,72 @@
+{
+  "ifResourceExists": "SKIP",
+  "clients": [
+    {
+      "clientId": "nt-client-confidential-001",
+      "name": "НТ: конфиденциальный клиент 001",
+      "description": "Тестовый клиент для НТ. Аутентификация по client_secret, флоу client_credentials (сервис-сервис). Источник: Новая Афина, ID=CHANGE_ME",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "CHANGE_ME_SECRET_001",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "fullScopeAllowed": false,
+      "redirectUris": [],
+      "webOrigins": [],
+      "defaultClientScopes": ["profile", "roles"],
+      "optionalClientScopes": [],
+      "attributes": {
+        "use.refresh.tokens": "false",
+        "client.session.idle.timeout": "0",
+        "client.session.max.lifespan": "0"
+      }
+    },
+    {
+      "clientId": "nt-client-x509-001",
+      "name": "НТ: клиент с файловым сертификатом 001",
+      "description": "Тестовый клиент для НТ. Аутентификация по клиентскому X.509-сертификату (mTLS). SubjectDN должен совпадать с DN сертификата клиента. Источник: Новая Афина, ID=CHANGE_ME",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-x509",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "fullScopeAllowed": false,
+      "redirectUris": [],
+      "webOrigins": [],
+      "defaultClientScopes": ["profile", "roles"],
+      "optionalClientScopes": [],
+      "attributes": {
+        "x509.subjectdn": "CN=nt-client-x509-001,OU=LoadTest,O=CHANGE_ME_ORG,C=RU",
+        "x509.allow.regex.pattern.comparison": "false",
+        "use.refresh.tokens": "false"
+      }
+    },
+    {
+      "clientId": "nt-client-public-001",
+      "name": "НТ: публичный клиент 001",
+      "description": "Тестовый клиент для НТ. Публичный клиент (frontend/mobile), Authorization Code + PKCE, для сценариев НТ с пользовательским логином. Источник: Новая Афина, ID=CHANGE_ME",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": false,
+      "redirectUris": ["https://nt-stand.example.internal/*"],
+      "webOrigins": ["+"],
+      "defaultClientScopes": ["profile", "email", "roles"],
+      "optionalClientScopes": ["offline_access"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    }
+  ]
+}
